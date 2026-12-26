@@ -1,0 +1,44 @@
+{
+  "factions": [
+    {"id": "dictador", "name": "El Dictador", "local_money": 12000, "foreign_account": 0, "power": 6},
+    {"id": "suboficial", "name": "El Suboficial", "local_money": 10000, "foreign_account": 0, "power": 4},
+    {"id": "empresa", "name": "La Empresa", "local_money": 14000, "foreign_account": 0, "power": 2},
+    {"id": "mercado-negro", "name": "Mercado Negro", "local_money": 10000, "foreign_account": 0, "power": 3},
+    {"id": "opositores", "name": "Los Opositores", "local_money": 9000, "foreign_account": 0, "power": 5}
+  ],
+  "squares": [
+    {"index": 0, "name": "Plaza del Poder", "kind": "corner", "detail": "Salida", "salary": 3000},
+    {"index": 1, "name": "Feria de Abasto \"El Pueblo\"", "kind": "property", "sector": "Comercio Local", "price": 2000, "rent": 500},
+    {"index": 2, "name": "Fortuna", "kind": "fortune"},
+    {"index": 3, "name": "Botillería y Almacén \"La Clandestina\"", "kind": "property", "sector": "Comercio Local", "price": 2000, "rent": 500},
+    {"index": 4, "name": "Impuesto Fiscal \"Contribución Patriótica\"", "kind": "state", "effect": "tax", "amount": 1500},
+    {"index": 5, "name": "Televisión Estatal", "kind": "asset", "sector": "Activos Estratégicos", "price": 4500, "rent": 1000},
+    {"index": 6, "name": "Clínica Privada \"Pague Primero\"", "kind": "property", "sector": "Salud y Educación", "price": 2500, "rent": 500},
+    {"index": 7, "name": "Universidad Lucrativa \"El Cartón\"", "kind": "property", "sector": "Salud y Educación", "price": 2500, "rent": 500},
+    {"index": 8, "name": "Arresto / Exilio", "kind": "corner"},
+    {"index": 9, "name": "Maestranza \"Hierro y Humo\"", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
+    {"index": 10, "name": "Fortuna", "kind": "fortune"},
+    {"index": 11, "name": "Flota de Camiones \"Rutas del Norte\"", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
+    {"index": 12, "name": "Puerto y Aduana", "kind": "asset", "sector": "Activos Estratégicos", "price": 4500, "rent": 1000},
+    {"index": 13, "name": "Estallido Social \"Cacerolazo Nacional\"", "kind": "state", "effect": "collapse"},
+    {"index": 14, "name": "Astillero y Ferrocarril Estatal", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
+    {"index": 15, "name": "Fortuna", "kind": "fortune"},
+    {"index": 16, "name": "Aeropuerto \"Puerta al Paraíso\"", "kind": "corner"},
+    {"index": 17, "name": "Diario \"La Verdad Oficial\"", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
+    {"index": 18, "name": "Fortuna", "kind": "fortune"},
+    {"index": 19, "name": "Antenas y Telefonía \"Red Nacional\"", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
+    {"index": 20, "name": "Refinería Nacional", "kind": "asset", "sector": "Activos Estratégicos", "price": 5500, "rent": 2500},
+    {"index": 21, "name": "Impuesto Fiscal \"Tasa de Emergencia\"", "kind": "state", "effect": "tax", "amount": 1500},
+    {"index": 22, "name": "Agencia de Publicidad y Encuestas", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
+    {"index": 23, "name": "Fortuna", "kind": "fortune"},
+    {"index": 24, "name": "¡Orden de Captura!", "kind": "corner", "effect": "arrest"},
+    {"index": 25, "name": "Mina de Cobre y Litio \"El Tesoro\"", "kind": "property", "sector": "Minería y Energía", "price": 4500, "rent": 2000},
+    {"index": 26, "name": "Central Hidroeléctrica \"Apagón S.A.\"", "kind": "property", "sector": "Minería y Energía", "price": 4500, "rent": 2000},
+    {"index": 27, "name": "Estallido Social \"Paro General\"", "kind": "state", "effect": "collapse"},
+    {"index": 28, "name": "Bomba Nuclear - Silo de Misiles", "kind": "asset", "sector": "Activos Estratégicos", "price": 6000, "rent": 1500},
+    {"index": 29, "name": "Banco Central \"Sin Fondo\"", "kind": "property", "sector": "Banca y Finanzas", "price": 5500, "rent": 2500},
+    {"index": 30, "name": "Fortuna", "kind": "fortune"},
+    {"index": 31, "name": "Bolsa de Valores \"La Burbuja\"", "kind": "property", "sector": "Banca y Finanzas", "price": 5500, "rent": 2500}
+  ]
+}
+

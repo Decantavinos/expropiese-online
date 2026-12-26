@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20160f">
+  <title>Expropíese · Juego de mesa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+  <script>window.GAME_DATA = {{ game_data|tojson }};</script>
+  <script src="{{ url_for('static', filename='js/client.js') }}" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Expropíese, inicio"><span class="brand-mark">E</span><span>EXPROPÍESE<small>mesa política · etapa 1</small></span></a>
+      <div class="connection"><i id="connection-dot"></i><span id="connection-label">Conectando</span></div>
+    </header>
+
+    <section id="entry-view" class="entry-view">
+      <div class="entry-card">
+        <div class="eyebrow">UN JUEGO DE PODER Y PATRIMONIO</div>
+        <h1>EXPROPÍESE</h1>
+        <p class="intro">Reúne a tu gabinete, protege tus activos y decide quién controla el país.</p>
+        <div class="entry-columns">
+          <form id="create-form" class="entry-form">
+            <h2>Crear sala privada</h2>
+            <label for="create-pin">PIN opcional de 4 dígitos</label>
+            <input id="create-pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Sin PIN">
+            <button class="button button-gold" type="submit">Crear sala</button>
+          </form>
+          <form id="join-form" class="entry-form">
+            <h2>Unirse a una sala</h2>
+            <label for="join-code">Código de sala</label>
+            <input id="join-code" type="text" maxlength="10" placeholder="EXPRO-XXXX" autocomplete="off" required>
+            <label for="join-pin">PIN de sala, si tiene</label>
+            <input id="join-pin" type="text" inputmode="numeric" maxlength="4" placeholder="PIN">
+            <button class="button button-ink" type="submit">Entrar a la sala</button>
+          </form>
+        </div>
+        <div class="entry-foot"><span>3–5 jugadores</span><span>·</span><span>modo de prueba desde 2</span><span>·</span><span>salas privadas</span></div>
+      </div>
+    </section>
+
+    <section id="lobby-view" class="lobby-view hidden">
+      <div class="lobby-heading"><div><div class="eyebrow">SALA PRIVADA</div><h1>Sala <span id="lobby-code">EXPRO-0000</span></h1></div><button id="copy-code" class="button button-quiet" type="button">Copiar código</button></div>
+      <div class="lobby-grid">
+        <section class="panel profile-panel">
+          <div class="panel-heading"><h2>Tu identidad</h2><span class="seal">GABINETE</span></div>
+          <form id="profile-form">
+            <label for="player-name">Nombre de jugador</label>
+            <input id="player-name" type="text" maxlength="24" placeholder="Tu nombre" required>
+            <label for="player-faction">Bando</label>
+            <select id="player-faction" required></select>
+            <button class="button button-gold" type="submit">Guardar mi asiento</button>
+          </form>
+          <p class="hint">Cada bando puede ser elegido por una sola persona.</p>
+        </section>
+        <section class="panel roster-panel">
+          <div class="panel-heading"><h2>Gabinete</h2><span id="player-count" class="count-badge">0 / 5</span></div>
+          <ul id="lobby-roster" class="lobby-roster"></ul>
+          <div id="host-controls" class="host-controls hidden">
+            <label class="check-row"><input id="test-mode" type="checkbox"><span>Modo prueba desde 2 jugadores</span></label>
+            <button id="start-game" class="button button-gold" type="button">Iniciar partida</button>
+            <p class="hint">El Dictador debe estar elegido. El inicio bloquea la sala.</p>
+          </div>
+          <p id="guest-note" class="hint">El anfitrión iniciará la partida cuando el gabinete esté listo.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="game-view" class="game-view hidden">
+      <div class="game-titlebar"><div><div class="eyebrow">PARTIDA EN CURSO · <span id="game-code"></span></div><h1>EXPROPÍESE</h1></div><div id="turn-banner" class="turn-banner">Esperando estado…</div></div>
+      <div class="game-layout">
+        <aside id="player-panels" class="player-panels" aria-label="Bandos"></aside>
+        <section class="board-wrap" aria-label="Tablero de Expropíese">
+          <div id="board" class="board"></div>
+        </section>
+        <aside class="event-panel panel"><div class="panel-heading"><h2>Registro de jugadas</h2><span class="live-tag"><i></i> EN VIVO</span></div><ol id="event-log" class="event-log"></ol></aside>
+      </div>
+      <footer class="action-bar">
+        <div class="dice-readout"><span>DADOS</span><strong id="dice-value">— + —</strong></div>
+        <div id="action-status" class="action-status">Esperando turno…</div>
+        <div class="action-buttons"><button id="roll-button" class="button button-gold" type="button">Lanzar dados</button><button id="buy-button" class="button button-buy hidden" type="button">Comprar</button><button id="end-button" class="button button-ink" type="button">Fin de turno</button></div>
+      </footer>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
+
