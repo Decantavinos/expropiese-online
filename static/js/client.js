@@ -7,6 +7,8 @@
   let session = { code: '', player_token: '', player_id: '', host: false };
   let lastState = null;
   let toastTimer = null;
+  let startPending = false;
+  let startTimeout = null;
   const factionById = Object.fromEntries(window.GAME_DATA.factions.map((f) => [f.id, f]));
   const positionMap = (() => {
     const result = {};
@@ -27,6 +29,30 @@
     toast.classList.add('show');
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  function showLobbyAlert(message) {
+    const alert = $('#lobby-alert');
+    alert.textContent = message;
+    alert.classList.remove('hidden');
+  }
+
+  function clearLobbyAlert() {
+    const alert = $('#lobby-alert');
+    alert.textContent = '';
+    alert.classList.add('hidden');
+  }
+
+  function setStartPending(pending) {
+    startPending = pending;
+    if (startTimeout) {
+      window.clearTimeout(startTimeout);
+      startTimeout = null;
+    }
+    const button = $('#start-game');
+    if (!button) return;
+    button.disabled = pending;
+    button.textContent = pending ? 'Iniciando…' : 'Iniciar partida';
   }
 
   function showView(view) {
@@ -108,7 +134,7 @@
     });
     $('#host-controls').classList.toggle('hidden', !data.host);
     $('#guest-note').classList.toggle('hidden', data.host);
-    $('#start-game').disabled = data.players.length > 5;
+    $('#start-game').disabled = startPending;
   }
 
   function buildBoard() {
@@ -150,6 +176,8 @@
   }
 
   function renderState(state) {
+    setStartPending(false);
+    clearLobbyAlert();
     lastState = state;
     showView('game');
     $('#game-code').textContent = state.code;
@@ -241,7 +269,29 @@
     emitSession('set_profile', { name: $('#player-name').value, faction: $('#player-faction').value });
     showToast('Asiento actualizado.');
   });
-  $('#start-game').addEventListener('click', () => emitSession('start_game', { test_mode: $('#test-mode').checked }));
+  $('#start-game').addEventListener('click', () => {
+    if (startPending) return;
+    if (!socket.connected) {
+      showLobbyAlert('No hay conexión con el servidor. Espera a que vuelva la conexión e inténtalo otra vez.');
+      return;
+    }
+    if (!session.code || !session.player_token) {
+      showLobbyAlert('No se pudo validar el asiento del anfitrión. Recarga la sala e inténtalo otra vez.');
+      return;
+    }
+    clearLobbyAlert();
+    setStartPending(true);
+    socket.emit('start_game', {
+      code: session.code,
+      player_token: session.player_token,
+      test_mode: $('#test-mode').checked === true,
+    });
+    startTimeout = window.setTimeout(() => {
+      startTimeout = null;
+      setStartPending(false);
+      showLobbyAlert('El servidor no confirmó el inicio. Revisa la conexión y vuelve a intentarlo.');
+    }, 10000);
+  });
   $('#copy-code').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(session.code); showToast('Código copiado.'); }
     catch { showToast(`Código de sala: ${session.code}`); }
@@ -268,18 +318,34 @@
   });
   socket.on('joined_room', (data) => {
     persistSession(data);
-    if (data.status === 'IN_PROGRESS') showView('game');
+    if (data.status === 'IN_PROGRESS') {
+      setStartPending(false);
+      showView('game');
+    }
   });
-  socket.on('lobby_state', renderLobby);
+  socket.on('lobby_state', (data) => {
+    setStartPending(false);
+    renderLobby(data);
+  });
   socket.on('game_state', renderState);
   socket.on('dice_result', (result) => {
     $('#dice-value').textContent = `${result.dice[0]} + ${result.dice[1]}`;
     result.events.forEach((message) => { if (message.startsWith('Carta de Fortuna:')) showToast(message); });
   });
-  socket.on('error_message', (data) => showToast(data.message || 'Ocurrió un error.'));
+  socket.on('error_message', (data) => {
+    const message = data.message || 'Ocurrió un error.';
+    if (!lobbyView.classList.contains('hidden')) {
+      setStartPending(false);
+      showLobbyAlert(message);
+    } else {
+      showToast(message);
+    }
+  });
   socket.on('kicked', (data) => {
     localStorage.removeItem('expropiese_session');
     session = { code: '', player_token: '', player_id: '', host: false };
+    setStartPending(false);
+    clearLobbyAlert();
     showView('entry');
     showToast(data.message || 'Te quitaron de la sala.');
   });

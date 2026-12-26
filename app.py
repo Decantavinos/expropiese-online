@@ -13,7 +13,7 @@ from flask_socketio import SocketIO, emit, join_room, leave_room
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from engine import game_engine
-from engine.rooms import RoomError, RoomManager
+from engine.rooms import ROOM_IN_PROGRESS, ROOM_LOBBY, RoomError, RoomManager
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -87,16 +87,26 @@ def _serialize_state(room: dict[str, Any], viewer_id: str) -> dict[str, Any]:
     }
 
 
-def _send_game_state(room: dict[str, Any]) -> None:
+def _game_state_packets(room: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    if not room.get("game"):
+        return []
+    game_player_ids = {p["id"] for p in room["game"]["players"]}
+    packets = []
     for player in room["players"]:
         sid = player.get("sid")
-        if sid and player["id"] in {p["id"] for p in room["game"]["players"]}:
-            socketio.emit("game_state", _serialize_state(room, player["id"]), to=sid)
+        if sid and player["id"] in game_player_ids:
+            packets.append((sid, _serialize_state(room, player["id"])))
+    return packets
+
+
+def _send_game_state(room: dict[str, Any]) -> None:
+    for sid, state in _game_state_packets(room):
+        socketio.emit("game_state", state, to=sid)
 
 
 def _active_player(code: str, token: str) -> tuple[dict[str, Any], dict[str, Any]]:
     room, player = rooms.find_player(code, request.sid, token)
-    if room["status"] != "IN_PROGRESS" or not room["game"]:
+    if room["status"] != ROOM_IN_PROGRESS or not room["game"]:
         raise RoomError("La partida todavía no ha comenzado.")
     return room, player
 
@@ -130,7 +140,7 @@ def on_join_room(payload: dict[str, Any] | None = None):
             "player_id": player["id"], "host": player["host"],
             "status": room["status"], "resumed": resumed,
         })
-        if room["status"] == "IN_PROGRESS":
+        if room["status"] == ROOM_IN_PROGRESS:
             emit("game_state", _serialize_state(room, player["id"]))
             _send_game_state(room)
         else:
@@ -144,7 +154,7 @@ def on_set_profile(payload: dict[str, Any] | None = None):
     payload = payload or {}
     try:
         room, player = rooms.find_player(str(payload.get("code", "")), request_sid(), str(payload.get("player_token", "")))
-        if room["status"] != "WAITING":
+        if room["status"] != ROOM_LOBBY:
             raise RoomError("La sala ya está bloqueada porque la partida comenzó.")
         name = re.sub(r"\s+", " ", str(payload.get("name", "")).strip())[:24]
         faction = str(payload.get("faction", ""))
@@ -165,7 +175,7 @@ def on_kick_player(payload: dict[str, Any] | None = None):
     payload = payload or {}
     try:
         room, player = rooms.find_player(str(payload.get("code", "")), request_sid(), str(payload.get("player_token", "")))
-        if room["status"] != "WAITING" or not player["host"]:
+        if room["status"] != ROOM_LOBBY or not player["host"]:
             raise RoomError("Solo el anfitrión puede expulsar jugadores de la sala de espera.")
         removed = rooms.remove_player(room, str(payload.get("target_id", "")))
         if not removed:
@@ -181,13 +191,18 @@ def on_kick_player(payload: dict[str, Any] | None = None):
 @socketio.on("start_game")
 def on_start_game(payload: dict[str, Any] | None = None):
     payload = payload or {}
+    code = str(payload.get("code", "")).strip().upper()
+    room = None
     try:
-        room, player = rooms.find_player(str(payload.get("code", "")), request_sid(), str(payload.get("player_token", "")))
-        if room["status"] != "WAITING" or not player["host"]:
+        room, player = rooms.find_player(code, request_sid(), str(payload.get("player_token", "")))
+        if room["status"] != ROOM_LOBBY or not player["host"]:
             raise RoomError("Solo el anfitrión puede iniciar la partida.")
-        test_mode = bool(payload.get("test_mode", False))
+        test_mode = payload.get("test_mode") is True
         count = len(room["players"])
         minimum = 2 if test_mode else 3
+        app.logger.info(
+            "Solicitud start_game sala=%s jugadores=%s modo_prueba=%s", room["code"], count, test_mode
+        )
         if not minimum <= count <= 5:
             raise RoomError(f"Se necesitan entre {minimum} y 5 jugadores para iniciar.")
         if any(not p["name"] or not p["faction"] for p in room["players"]):
@@ -196,11 +211,27 @@ def on_start_game(payload: dict[str, Any] | None = None):
             raise RoomError("No se pueden repetir los bandos.")
         if not any(p["faction"] == "dictador" for p in room["players"]):
             raise RoomError("El Dictador debe estar elegido para iniciar.")
-        room["game"] = game_engine.create_game(room["players"], GAME_DATA["factions"], BOARD, test_mode)
-        room["status"] = "IN_PROGRESS"
-        _send_game_state(room)
+        game = game_engine.create_game(room["players"], GAME_DATA["factions"], BOARD, test_mode)
+        room["game"] = game
+        packets = _game_state_packets(room)
+        if not packets:
+            raise RuntimeError("No hay conexiones activas para entregar el estado inicial.")
+        room["status"] = ROOM_IN_PROGRESS
+        for sid, state in packets:
+            socketio.emit("game_state", state, to=sid)
+        app.logger.info(
+            "Partida iniciada sala=%s jugadores=%s estados_enviados=%s", room["code"], count, len(packets)
+        )
     except RoomError as error:
+        app.logger.warning("Inicio rechazado sala=%s: %s", code or "sin código", error)
         emit("error_message", {"message": str(error)})
+    except Exception:
+        if room and room["status"] == ROOM_LOBBY:
+            room["game"] = None
+        app.logger.exception("Excepción al iniciar partida en sala=%s", code or "sin código")
+        emit("error_message", {
+            "message": "No se pudo iniciar la partida. El anfitrión puede volver a intentarlo; el error quedó registrado en Render."
+        })
 
 
 @socketio.on("roll_dice")
@@ -243,7 +274,7 @@ def on_end_turn(payload: dict[str, Any] | None = None):
 @socketio.on("disconnect")
 def on_disconnect():
     room = rooms.mark_disconnected(request.sid)
-    if room and room["status"] == "WAITING":
+        if room and room["status"] == ROOM_LOBBY:
         _send_lobby(room)
     elif room and room["game"]:
         _send_game_state(room)

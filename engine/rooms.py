@@ -9,6 +9,9 @@ import string
 import uuid
 from typing import Any
 
+ROOM_LOBBY = "LOBBY"
+ROOM_IN_PROGRESS = "IN_PROGRESS"
+
 
 class RoomError(ValueError):
     """A safe, user-facing room operation error."""
@@ -36,7 +39,7 @@ class RoomManager:
             "name": "", "faction": None, "host": True, "connected": True,
         }
         room = {
-            "code": code, "pin_hash": self._pin_hash(pin), "status": "WAITING",
+            "code": code, "pin_hash": self._pin_hash(pin), "status": ROOM_LOBBY,
             "players": [player], "game": None,
         }
         self.rooms[code] = room
@@ -57,7 +60,7 @@ class RoomManager:
                 player["connected"] = True
                 return room, player, True
 
-        if room["status"] != "WAITING":
+        if room["status"] != ROOM_LOBBY:
             raise RoomError("La partida ya comenzó y la sala está bloqueada.")
         if len(room["players"]) >= 5:
             raise RoomError("La sala ya tiene el máximo de 5 jugadores.")

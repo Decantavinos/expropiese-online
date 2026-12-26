@@ -10,16 +10,27 @@ def create_game(
     players: list[dict[str, Any]], factions: list[dict[str, Any]],
     board: list[dict[str, Any]], test_mode: bool
 ) -> dict[str, Any]:
+    count = len(players)
+    minimum = 2 if test_mode else 3
+    if not minimum <= count <= 5:
+        raise ValueError(f"Se necesitan entre {minimum} y 5 jugadores para iniciar.")
+    faction_ids = [player.get("faction") for player in players]
+    if len(set(faction_ids)) != count:
+        raise ValueError("No se pueden repetir los bandos.")
+    if "dictador" not in faction_ids:
+        raise ValueError("El Dictador debe estar elegido para iniciar.")
+
     faction_data = {f["id"]: f for f in factions}
     game_players = []
     for player in players:
-        faction = faction_data[player["faction"]]
+        faction = faction_data.get(player["faction"])
+        if not faction:
+            raise ValueError("La sala contiene un bando no válido.")
         game_players.append({
             "id": player["id"], "name": player["name"], "faction": faction["id"],
             "money": faction["local_money"], "foreign_account": faction["foreign_account"],
             "power": faction["power"], "position": 0,
         })
-    count = len(game_players)
     return {
         "players": game_players, "turn_index": 0, "rolled_this_turn": False,
         "pending_purchase": None, "collapse": 0,
@@ -29,6 +40,7 @@ def create_game(
         "squares": [{"index": s["index"], "owner_id": None} for s in board],
         "logs": ["La partida comenzó. El Dictador ocupa el Trono."]
     }
+
 
 def current_player(game: dict[str, Any]) -> dict[str, Any]:
     return game["players"][game["turn_index"]]
