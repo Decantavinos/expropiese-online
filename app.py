@@ -10,6 +10,7 @@ from typing import Any
 
 from flask import Flask, render_template, request
 from flask_socketio import SocketIO, emit, join_room, leave_room
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from engine import game_engine
 from engine.rooms import RoomError, RoomManager
@@ -21,7 +22,16 @@ with (BASE_DIR / "data" / "game_data.json").open(encoding="utf-8") as data_file:
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "expropiese-stage-1-local-key")
-socketio = SocketIO(app, async_mode="gevent")
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+socketio = SocketIO(
+    app,
+    async_mode="gevent",
+    cors_allowed_origins=[
+        "https://expropiese-online.onrender.com",
+        "http://localhost:5000",
+        "http://127.0.0.1:5000",
+    ],
+)
 rooms = RoomManager()
 FACTIONS = {f["id"]: f for f in GAME_DATA["factions"]}
 BOARD = GAME_DATA["squares"]
