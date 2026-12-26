@@ -14,8 +14,26 @@
   <main class="page-shell">
     <header class="topbar">
       <a class="brand" href="/" aria-label="Expropíese, inicio"><span class="brand-mark">E</span><span>EXPROPÍESE<small>mesa política · etapa 1</small></span></a>
-      <div class="connection"><i id="connection-dot"></i><span id="connection-label">Conectando</span></div>
+      <div class="topbar-actions">
+        <button id="manual-open" class="button button-quiet manual-open" type="button">Manual</button>
+        <div class="connection"><i id="connection-dot"></i><span id="connection-label">Conectando</span></div>
+      </div>
     </header>
+
+    <dialog id="manual-dialog" class="manual-dialog" aria-labelledby="manual-title">
+      <div class="manual-sheet">
+        <div class="manual-heading">
+          <div><div class="eyebrow">REGLAS OFICIALES · CONSULTA RÁPIDA</div><h2 id="manual-title">Manual de Expropíese</h2></div>
+          <div class="manual-heading-actions">
+            <a class="manual-pdf-link" href="{{ url_for('static', filename='docs/Manual-Expropiese.pdf') }}" target="_blank" rel="noopener">Abrir PDF</a>
+            <a class="manual-pdf-link" href="{{ url_for('static', filename='docs/Manual-Expropiese.pdf') }}" download>Descargar PDF</a>
+            <button id="manual-close" class="manual-close" type="button" aria-label="Cerrar manual">×</button>
+          </div>
+        </div>
+        <nav id="manual-tabs" class="manual-tabs" role="tablist" aria-label="Secciones del manual"></nav>
+        <div id="manual-panels" class="manual-panels"></div>
+      </div>
+    </dialog>
 
     <section id="entry-view" class="entry-view">
       <div class="entry-card">

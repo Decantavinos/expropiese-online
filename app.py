@@ -83,6 +83,8 @@ def _serialize_state(room: dict[str, Any], viewer_id: str) -> dict[str, Any]:
         "squares": [{**square, "owner_id": game["squares"][square["index"]]["owner_id"]} for square in BOARD],
         "logs": list(game["logs"]), "collapse": game["collapse"],
         "collapse_limit": game["collapse_limit"], "throne": game["throne"],
+        "rounds_completed": game["rounds_completed"], "finished": game["finished"],
+        "winner_id": game["winner_id"], "win_reason": game["win_reason"],
         "pending_purchase": game["pending_purchase"],
         "rolled_this_turn": game["rolled_this_turn"], "viewer_id": viewer_id,
         "test_mode": game["test_mode"],
@@ -245,7 +247,10 @@ def on_roll_dice(payload: dict[str, Any] | None = None):
         if game_engine.current_player(game)["id"] != player["id"]:
             raise RoomError("Espera tu turno para lanzar los dados.")
         result = game_engine.roll_turn(game, BOARD)
-        emit("dice_result", result)
+        game_player_ids = {game_player["id"] for game_player in game["players"]}
+        for room_player in room["players"]:
+            if room_player.get("sid") and room_player["id"] in game_player_ids:
+                socketio.emit("dice_result", result, to=room_player["sid"])
         _send_game_state(room)
     except (RoomError, ValueError) as error:
         emit("error_message", {"message": str(error)})
@@ -267,7 +272,7 @@ def on_end_turn(payload: dict[str, Any] | None = None):
     payload = payload or {}
     try:
         room, player = _active_player(str(payload.get("code", "")), str(payload.get("player_token", "")))
-        game_engine.end_turn(room["game"], player["id"])
+        game_engine.end_turn(room["game"], player["id"], BOARD)
         _send_game_state(room)
     except (RoomError, ValueError) as error:
         emit("error_message", {"message": str(error)})

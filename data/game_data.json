@@ -1,44 +1,968 @@
 {
   "factions": [
-    {"id": "dictador", "name": "El Dictador", "local_money": 12000, "foreign_account": 0, "power": 6},
-    {"id": "suboficial", "name": "El Suboficial", "local_money": 10000, "foreign_account": 0, "power": 4},
-    {"id": "empresa", "name": "La Empresa", "local_money": 14000, "foreign_account": 0, "power": 2},
-    {"id": "mercado-negro", "name": "Mercado Negro", "local_money": 10000, "foreign_account": 0, "power": 3},
-    {"id": "opositores", "name": "Los Opositores", "local_money": 9000, "foreign_account": 0, "power": 5}
+    {
+      "id": "dictador",
+      "name": "El Dictador",
+      "local_money": 12000,
+      "foreign_account": 0,
+      "power": 6,
+      "visual": {
+        "color": "#96352e",
+        "mark": "D",
+        "symbol": "♛"
+      },
+      "power_min": 0,
+      "power_max": 10,
+      "start_bonus": "+$1.000 en fondos reservados; +1 Poder si no gobierna.",
+      "sabotage": "Complot: paga $1.500 para restar 1 Poder al Gobernante; si gobiernas, tu próxima expropiación cuesta 1 Poder menos.",
+      "foreign_transfer": "0% de comisión, tope $5.000; cada fuga sube el Colapso +1.",
+      "pass_bonus_money": 1000,
+      "pass_bonus_power_if_not_governor": 1
+    },
+    {
+      "id": "suboficial",
+      "name": "El Suboficial",
+      "local_money": 10000,
+      "foreign_account": 0,
+      "power": 4,
+      "visual": {
+        "color": "#32617c",
+        "mark": "S",
+        "symbol": "★"
+      },
+      "power_min": 0,
+      "power_max": 10,
+      "start_bonus": "Cobra $1.500 del aliado de su Pacto de Protección al pasar por Salida.",
+      "sabotage": "Redada: paga $1.000 y quita $2.000 a un rival ($3.000 si es Mercado Negro).",
+      "foreign_transfer": "Puede fugar el botín de una redada sin ir al Aeropuerto; tope $4.000 y 10% de comisión.",
+      "pass_bonus_money": 0,
+      "pass_bonus_power_if_not_governor": 0
+    },
+    {
+      "id": "empresa",
+      "name": "La Empresa",
+      "local_money": 14000,
+      "foreign_account": 0,
+      "power": 2,
+      "visual": {
+        "color": "#3f7650",
+        "mark": "E",
+        "symbol": "§"
+      },
+      "power_min": 0,
+      "power_max": 10,
+      "start_bonus": "+$2.000 por ganancias privadas.",
+      "sabotage": "Tráfico de influencias: paga $2.000 para anular 1 Decreto o 1 Expropiación que la afecte este turno.",
+      "foreign_transfer": "10% de comisión y tope $6.000; una propiedad suya queda marcada y se expropia por 1 Poder menos ese turno.",
+      "pass_bonus_money": 2000,
+      "pass_bonus_power_if_not_governor": 0
+    },
+    {
+      "id": "mercado-negro",
+      "name": "Mercado Negro",
+      "local_money": 10000,
+      "foreign_account": 0,
+      "power": 3,
+      "visual": {
+        "color": "#403b46",
+        "mark": "M",
+        "symbol": "◆"
+      },
+      "power_min": 0,
+      "power_max": 10,
+      "start_bonus": "+$500 por cada punto que marque el Medidor de Colapso.",
+      "sabotage": "Contrabando: gasta 1 Poder para robar la mitad del próximo arriendo de una propiedad rival.",
+      "foreign_transfer": "Puede fugar desde cualquier casilla, monto oculto, sin peaje de Aduana; 30% de comisión y tope $4.000.",
+      "pass_bonus_money_per_collapse": 500,
+      "pass_bonus_power_if_not_governor": 0
+    },
+    {
+      "id": "opositores",
+      "name": "Los Opositores",
+      "local_money": 9000,
+      "foreign_account": 0,
+      "power": 5,
+      "visual": {
+        "color": "#a46b28",
+        "mark": "O",
+        "symbol": "✦"
+      },
+      "power_min": 0,
+      "power_max": 10,
+      "start_bonus": "+$1.000 y +1 Poder; gana +1 Poder cada vez que el Trono sube el Colapso.",
+      "sabotage": "Huelga / Protesta: paga $1.000 para bloquear 1 propiedad rival por 1 ronda o restar 1 Poder al Gobernante.",
+      "foreign_transfer": "10% de comisión, tope $5.000; pierde 2 Poder al instante.",
+      "pass_bonus_money": 1000,
+      "pass_bonus_power": 1
+    }
   ],
   "squares": [
-    {"index": 0, "name": "Plaza del Poder", "kind": "corner", "detail": "Salida", "salary": 3000},
-    {"index": 1, "name": "Feria de Abasto \"El Pueblo\"", "kind": "property", "sector": "Comercio Local", "price": 2000, "rent": 500},
-    {"index": 2, "name": "Fortuna", "kind": "fortune"},
-    {"index": 3, "name": "Botillería y Almacén \"La Clandestina\"", "kind": "property", "sector": "Comercio Local", "price": 2000, "rent": 500},
-    {"index": 4, "name": "Impuesto Fiscal \"Contribución Patriótica\"", "kind": "state", "effect": "tax", "amount": 1500},
-    {"index": 5, "name": "Televisión Estatal", "kind": "asset", "sector": "Activos Estratégicos", "price": 4500, "rent": 1000},
-    {"index": 6, "name": "Clínica Privada \"Pague Primero\"", "kind": "property", "sector": "Salud y Educación", "price": 2500, "rent": 500},
-    {"index": 7, "name": "Universidad Lucrativa \"El Cartón\"", "kind": "property", "sector": "Salud y Educación", "price": 2500, "rent": 500},
-    {"index": 8, "name": "Arresto / Exilio", "kind": "corner"},
-    {"index": 9, "name": "Maestranza \"Hierro y Humo\"", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
-    {"index": 10, "name": "Fortuna", "kind": "fortune"},
-    {"index": 11, "name": "Flota de Camiones \"Rutas del Norte\"", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
-    {"index": 12, "name": "Puerto y Aduana", "kind": "asset", "sector": "Activos Estratégicos", "price": 4500, "rent": 1000},
-    {"index": 13, "name": "Estallido Social \"Cacerolazo Nacional\"", "kind": "state", "effect": "collapse"},
-    {"index": 14, "name": "Astillero y Ferrocarril Estatal", "kind": "property", "sector": "Industria y Transporte", "price": 3000, "rent": 1000},
-    {"index": 15, "name": "Fortuna", "kind": "fortune"},
-    {"index": 16, "name": "Aeropuerto \"Puerta al Paraíso\"", "kind": "corner"},
-    {"index": 17, "name": "Diario \"La Verdad Oficial\"", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
-    {"index": 18, "name": "Fortuna", "kind": "fortune"},
-    {"index": 19, "name": "Antenas y Telefonía \"Red Nacional\"", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
-    {"index": 20, "name": "Refinería Nacional", "kind": "asset", "sector": "Activos Estratégicos", "price": 5500, "rent": 2500},
-    {"index": 21, "name": "Impuesto Fiscal \"Tasa de Emergencia\"", "kind": "state", "effect": "tax", "amount": 1500},
-    {"index": 22, "name": "Agencia de Publicidad y Encuestas", "kind": "property", "sector": "Medios y Telecomunicaciones", "price": 4000, "rent": 1500},
-    {"index": 23, "name": "Fortuna", "kind": "fortune"},
-    {"index": 24, "name": "¡Orden de Captura!", "kind": "corner", "effect": "arrest"},
-    {"index": 25, "name": "Mina de Cobre y Litio \"El Tesoro\"", "kind": "property", "sector": "Minería y Energía", "price": 4500, "rent": 2000},
-    {"index": 26, "name": "Central Hidroeléctrica \"Apagón S.A.\"", "kind": "property", "sector": "Minería y Energía", "price": 4500, "rent": 2000},
-    {"index": 27, "name": "Estallido Social \"Paro General\"", "kind": "state", "effect": "collapse"},
-    {"index": 28, "name": "Bomba Nuclear - Silo de Misiles", "kind": "asset", "sector": "Activos Estratégicos", "price": 6000, "rent": 1500},
-    {"index": 29, "name": "Banco Central \"Sin Fondo\"", "kind": "property", "sector": "Banca y Finanzas", "price": 5500, "rent": 2500},
-    {"index": 30, "name": "Fortuna", "kind": "fortune"},
-    {"index": 31, "name": "Bolsa de Valores \"La Burbuja\"", "kind": "property", "sector": "Banca y Finanzas", "price": 5500, "rent": 2500}
-  ]
+    {
+      "index": 0,
+      "name": "Plaza del Poder (Salida)",
+      "kind": "corner",
+      "detail": "Salida",
+      "salary": 3000,
+      "rule": "Cobra $3.000 más el bono de tu bando al pasar o caer.",
+      "display_name": "Plaza del Poder"
+    },
+    {
+      "index": 1,
+      "name": "Feria de Abasto \"El Pueblo\"",
+      "kind": "property",
+      "sector": "Comercio Local",
+      "price": 2000,
+      "rent": 500,
+      "rule": "Comercio Local (1/2).",
+      "display_name": "Feria de Abasto El Pueblo"
+    },
+    {
+      "index": 2,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 3,
+      "name": "Botillería y Almacén \"La Clandestina\"",
+      "kind": "property",
+      "sector": "Comercio Local",
+      "price": 2000,
+      "rent": 500,
+      "rule": "Comercio Local (2/2).",
+      "display_name": "Botillería La Clandestina"
+    },
+    {
+      "index": 4,
+      "name": "Impuesto Fiscal \"Contribución Patriótica\"",
+      "kind": "state",
+      "effect": "tax",
+      "amount": 1500,
+      "rule": "Pagas $1.500 al Gobernante actual.",
+      "display_name": "Contribución Patriótica"
+    },
+    {
+      "index": 5,
+      "name": "Televisión Estatal (Canal Único)",
+      "kind": "asset",
+      "sector": "Activos Estratégicos",
+      "price": 4500,
+      "rent": 1000,
+      "rule": "Arriendo $1.000. Su dueño gana +1 Poder al pasar por Salida.",
+      "display_name": "Televisión Estatal",
+      "owner_power_on_start": 1
+    },
+    {
+      "index": 6,
+      "name": "Clínica Privada \"Pague Primero\"",
+      "kind": "property",
+      "sector": "Salud y Educación Privada",
+      "price": 2500,
+      "rent": 500,
+      "rule": "Salud y Educación Privada (1/2).",
+      "display_name": "Clínica Privada Pague Primero"
+    },
+    {
+      "index": 7,
+      "name": "Universidad Lucrativa \"El Cartón\"",
+      "kind": "property",
+      "sector": "Salud y Educación Privada",
+      "price": 2500,
+      "rent": 500,
+      "rule": "Salud y Educación Privada (2/2).",
+      "display_name": "Universidad El Cartón"
+    },
+    {
+      "index": 8,
+      "name": "Arresto / Exilio (Centro de Reeducación)",
+      "kind": "corner",
+      "rule": "De paso: visita. Preso: 2 turnos; sales pagando $2.000 o sacando dobles.",
+      "display_name": "Arresto / Exilio",
+      "jail_turns": 2,
+      "jail_release_fee": 2000
+    },
+    {
+      "index": 9,
+      "name": "Maestranza \"Hierro y Humo\"",
+      "kind": "property",
+      "sector": "Industria y Transporte",
+      "price": 3000,
+      "rent": 1000,
+      "rule": "Industria y Transporte (1/3).",
+      "display_name": "Maestranza Hierro y Humo"
+    },
+    {
+      "index": 10,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 11,
+      "name": "Flota de Camiones \"Rutas del Norte\"",
+      "kind": "property",
+      "sector": "Industria y Transporte",
+      "price": 3000,
+      "rent": 1000,
+      "rule": "Industria y Transporte (2/3).",
+      "display_name": "Flota de Camiones Rutas del Norte"
+    },
+    {
+      "index": 12,
+      "name": "Puerto y Aduana",
+      "kind": "asset",
+      "sector": "Activos Estratégicos",
+      "price": 4500,
+      "rent": 1000,
+      "rule": "Arriendo $1.000. El dueño cobra $500 por cada fuga rival, salvo Mercado Negro.",
+      "display_name": "Puerto y Aduana",
+      "owner_transfer_fee": 500
+    },
+    {
+      "index": 13,
+      "name": "Estallido Social (Cacerolazo Nacional)",
+      "kind": "state",
+      "effect": "collapse",
+      "rule": "Colapso +1; quien tenga menos Dinero Local gana +1 Poder.",
+      "display_name": "Cacerolazo Nacional",
+      "lowest_money_power_bonus": 1
+    },
+    {
+      "index": 14,
+      "name": "Astillero y Ferrocarril Estatal",
+      "kind": "property",
+      "sector": "Industria y Transporte",
+      "price": 3000,
+      "rent": 1000,
+      "rule": "Industria y Transporte (3/3).",
+      "display_name": "Astillero y Ferrocarril"
+    },
+    {
+      "index": 15,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 16,
+      "name": "Aeropuerto (Puerta al Paraíso)",
+      "kind": "corner",
+      "rule": "Permite transferir Dinero Local al Extranjero desde la segunda vuelta.",
+      "display_name": "Aeropuerto",
+      "effect": "airport"
+    },
+    {
+      "index": 17,
+      "name": "Diario \"La Verdad Oficial\"",
+      "kind": "property",
+      "sector": "Medios y Telecomunicaciones",
+      "price": 4000,
+      "rent": 1500,
+      "rule": "Medios y Telecomunicaciones (1/3).",
+      "display_name": "Diario La Verdad Oficial"
+    },
+    {
+      "index": 18,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 19,
+      "name": "Antenas y Telefonía \"Red Nacional\"",
+      "kind": "property",
+      "sector": "Medios y Telecomunicaciones",
+      "price": 4000,
+      "rent": 1500,
+      "rule": "Medios y Telecomunicaciones (2/3).",
+      "display_name": "Antenas y Telefonía Red Nacional"
+    },
+    {
+      "index": 20,
+      "name": "Refinería Nacional",
+      "kind": "asset",
+      "sector": "Activos Estratégicos",
+      "price": 5500,
+      "rent": 2500,
+      "rule": "Arriendo fijo de $2.500, el más alto del tablero.",
+      "display_name": "Refinería Nacional"
+    },
+    {
+      "index": 21,
+      "name": "Impuesto Fiscal \"Tasa de Emergencia\"",
+      "kind": "state",
+      "effect": "tax",
+      "amount": 1500,
+      "rule": "Pagas $1.500 al Gobernante actual.",
+      "display_name": "Tasa de Emergencia"
+    },
+    {
+      "index": 22,
+      "name": "Agencia de Publicidad y Encuestas",
+      "kind": "property",
+      "sector": "Medios y Telecomunicaciones",
+      "price": 4000,
+      "rent": 1500,
+      "rule": "Medios y Telecomunicaciones (3/3).",
+      "display_name": "Agencia de Publicidad"
+    },
+    {
+      "index": 23,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 24,
+      "name": "¡Orden de Captura!",
+      "kind": "corner",
+      "effect": "arrest",
+      "rule": "Vas directo a Arresto / Exilio sin cobrar Salida.",
+      "display_name": "¡Orden de Captura!"
+    },
+    {
+      "index": 25,
+      "name": "Mina de Cobre y Litio \"El Tesoro\"",
+      "kind": "property",
+      "sector": "Minería y Energía",
+      "price": 4500,
+      "rent": 2000,
+      "rule": "Minería y Energía (1/2).",
+      "display_name": "Mina de Cobre y Litio El Tesoro"
+    },
+    {
+      "index": 26,
+      "name": "Central Hidroeléctrica \"Apagón S.A.\"",
+      "kind": "property",
+      "sector": "Minería y Energía",
+      "price": 4500,
+      "rent": 2000,
+      "rule": "Minería y Energía (2/2).",
+      "display_name": "Central Hidroeléctrica Apagón S.A."
+    },
+    {
+      "index": 27,
+      "name": "Estallido Social (Paro General)",
+      "kind": "state",
+      "effect": "collapse",
+      "rule": "Colapso +1; quien tenga menos Dinero Local gana +1 Poder.",
+      "display_name": "Paro General",
+      "lowest_money_power_bonus": 1
+    },
+    {
+      "index": 28,
+      "name": "Bomba Nuclear (Silo de Misiles)",
+      "kind": "asset",
+      "sector": "Activos Estratégicos",
+      "price": 6000,
+      "rent": 1500,
+      "rule": "Arriendo $1.500. Derrocar a su dueño cuesta $4.000 extra. Mantención: -$1.500 en Salida.",
+      "display_name": "Bomba Nuclear",
+      "coup_extra_cost": 4000,
+      "maintenance_on_start": 1500
+    },
+    {
+      "index": 29,
+      "name": "Banco Central \"Sin Fondo\"",
+      "kind": "property",
+      "sector": "Banca y Finanzas",
+      "price": 5500,
+      "rent": 2500,
+      "rule": "Banca y Finanzas (1/2).",
+      "display_name": "Banco Central Sin Fondo"
+    },
+    {
+      "index": 30,
+      "name": "Fortuna",
+      "kind": "fortune",
+      "rule": "Roba 1 carta del mazo de tu bando.",
+      "display_name": "Fortuna"
+    },
+    {
+      "index": 31,
+      "name": "Bolsa de Valores \"La Burbuja\"",
+      "kind": "property",
+      "sector": "Banca y Finanzas",
+      "price": 5500,
+      "rent": 2500,
+      "rule": "Banca y Finanzas (2/2).",
+      "display_name": "Bolsa de Valores La Burbuja"
+    }
+  ],
+  "sector_economy": [
+    {
+      "name": "Comercio Local",
+      "properties": 2,
+      "price": 2000,
+      "base_rent": 500,
+      "complete_bonus": 1000,
+      "upgrade_cost": 1500,
+      "upgraded_rent": 2000
+    },
+    {
+      "name": "Salud y Educación Privada",
+      "properties": 2,
+      "price": 2500,
+      "base_rent": 500,
+      "complete_bonus": 1500,
+      "upgrade_cost": 1500,
+      "upgraded_rent": 2500
+    },
+    {
+      "name": "Industria y Transporte",
+      "properties": 3,
+      "price": 3000,
+      "base_rent": 1000,
+      "complete_bonus": 1500,
+      "upgrade_cost": 2000,
+      "upgraded_rent": 3000
+    },
+    {
+      "name": "Medios y Telecomunicaciones",
+      "properties": 3,
+      "price": 4000,
+      "base_rent": 1500,
+      "complete_bonus": 2500,
+      "upgrade_cost": 2500,
+      "upgraded_rent": 4500
+    },
+    {
+      "name": "Minería y Energía",
+      "properties": 2,
+      "price": 4500,
+      "base_rent": 2000,
+      "complete_bonus": 3000,
+      "upgrade_cost": 3000,
+      "upgraded_rent": 5000
+    },
+    {
+      "name": "Banca y Finanzas",
+      "properties": 2,
+      "price": 5500,
+      "base_rent": 2500,
+      "complete_bonus": 3500,
+      "upgrade_cost": 3500,
+      "upgraded_rent": 6500
+    }
+  ],
+  "fortune_decks": [
+    {
+      "faction_id": "dictador",
+      "faction_name": "El Dictador",
+      "cards": [
+        {
+          "id": "D01",
+          "type": "Buena",
+          "name": "Donación de país aliado de Medio Oriente",
+          "effect": "Ganas +$4.500 de Dinero Local y +1 Poder."
+        },
+        {
+          "id": "D02",
+          "type": "Buena",
+          "name": "Desfile militar televisado",
+          "effect": "Ganas +2 Poder."
+        },
+        {
+          "id": "D03",
+          "type": "Buena",
+          "name": "Fondos reservados sin auditar",
+          "effect": "Tras la 1.ª vuelta, recibes hasta $3.000 de Dinero Local sin subir Colapso. En 1.ª vuelta, ganas +$2.000 locales."
+        },
+        {
+          "id": "D04",
+          "type": "Buena",
+          "name": "Pacto de silencio en la prensa",
+          "effect": "El Colapso baja -1 y ganas +1 Poder."
+        },
+        {
+          "id": "D05",
+          "type": "Buena",
+          "name": "Bono de lealtad patriótica",
+          "effect": "Cada rival te paga $1.000 de Dinero Local."
+        },
+        {
+          "id": "D06",
+          "type": "Buena",
+          "name": "Decreto exprés",
+          "effect": "Guardas 1 pase: tu próxima Expropiación cuesta 0 Poder (o tu próximo Complot cuesta $0 si no gobiernas)."
+        },
+        {
+          "id": "D07",
+          "type": "Mala",
+          "name": "Invasión fronteriza",
+          "effect": "Pierdes $3.500 de Dinero Local y -2 Poder."
+        },
+        {
+          "id": "D08",
+          "type": "Mala",
+          "name": "Sanciones internacionales",
+          "effect": "Pierdes $2.500 y tu próximo cobro de Salida se reduce a la mitad."
+        },
+        {
+          "id": "D09",
+          "type": "Mala",
+          "name": "Grabación secreta filtrada",
+          "effect": "Pierdes -2 Poder y el Colapso sube +1."
+        },
+        {
+          "id": "D10",
+          "type": "Mala",
+          "name": "Fuga en la guardia personal",
+          "effect": "Pagas $1.500 al rival con más Poder; si no puedes pagar, pierdes -2 Poder."
+        },
+        {
+          "id": "D11",
+          "type": "Mala",
+          "name": "Cacerolazo frente al palacio",
+          "effect": "Colapso +1 y quien tenga menos Dinero Local gana +1 Poder."
+        },
+        {
+          "id": "D12",
+          "type": "Mala",
+          "name": "Sobrecosto en obra monumental",
+          "effect": "Pagas $1.000 al banco por cada propiedad o activo que poseas (mínimo $1.500)."
+        }
+      ]
+    },
+    {
+      "faction_id": "suboficial",
+      "faction_name": "El Suboficial",
+      "cards": [
+        {
+          "id": "S01",
+          "type": "Buena",
+          "name": "Operativo sorpresa exitoso",
+          "effect": "Ganas +$3.500 de Dinero Local y +1 Poder."
+        },
+        {
+          "id": "S02",
+          "type": "Buena",
+          "name": "Decomiso sin inventario",
+          "effect": "Tras la 1.ª vuelta, sumas +$2.000 de Dinero Local. En 1.ª vuelta, los cobras en Dinero Local."
+        },
+        {
+          "id": "S03",
+          "type": "Buena",
+          "name": "Soborno en control carretero",
+          "effect": "El rival con más Dinero Local te paga $2.000."
+        },
+        {
+          "id": "S04",
+          "type": "Buena",
+          "name": "Ascenso por méritos dudosos",
+          "effect": "Ganas +2 Poder."
+        },
+        {
+          "id": "S05",
+          "type": "Buena",
+          "name": "Respaldo de los cuarteles",
+          "effect": "Ganas +1 Poder y guardas 1 pase para hacer tu próxima Redada gratis ($0)."
+        },
+        {
+          "id": "S06",
+          "type": "Buena",
+          "name": "Bono de seguridad interior",
+          "effect": "Cobras +$2.500 del banco y puedes cambiar tu Pacto de Protección de inmediato si quieres."
+        },
+        {
+          "id": "S07",
+          "type": "Mala",
+          "name": "Motín en el regimiento",
+          "effect": "Pierdes -2 Poder y no puedes usar Redada este turno."
+        },
+        {
+          "id": "S08",
+          "type": "Mala",
+          "name": "Sumario interno por coimas",
+          "effect": "Pagas $2.500 al banco y pierdes -1 Poder."
+        },
+        {
+          "id": "S09",
+          "type": "Mala",
+          "name": "Recorte de presupuesto",
+          "effect": "Pierdes $2.000 de Dinero Local."
+        },
+        {
+          "id": "S10",
+          "type": "Mala",
+          "name": "Emboscada en patrullaje",
+          "effect": "Pierdes -1 Poder y retrocedes 3 casillas (resuelves la nueva casilla)."
+        },
+        {
+          "id": "S11",
+          "type": "Mala",
+          "name": "Chivo expiatorio del régimen",
+          "effect": "Vas directo a Arresto / Exilio sin cobrar Salida, salvo que pagues $2.000 al banco al instante."
+        },
+        {
+          "id": "S12",
+          "type": "Mala",
+          "name": "Pérdida de armamento",
+          "effect": "Pagas $1.500 al banco y el Colapso sube +1."
+        }
+      ]
+    },
+    {
+      "faction_id": "empresa",
+      "faction_name": "La Empresa",
+      "cards": [
+        {
+          "id": "E01",
+          "type": "Buena",
+          "name": "Licitación estatal a tu medida",
+          "effect": "Ganas +$4.500 de Dinero Local y +1 Poder."
+        },
+        {
+          "id": "E02",
+          "type": "Buena",
+          "name": "Rescate financiero del Estado",
+          "effect": "Cobras +$3.500 del banco y el Colapso sube +1."
+        },
+        {
+          "id": "E03",
+          "type": "Buena",
+          "name": "Perdonazo tributario",
+          "effect": "Ganas +$2.500 y guardas 1 pase para no pagar el próximo Impuesto Fiscal."
+        },
+        {
+          "id": "E04",
+          "type": "Buena",
+          "name": "Vuelo privado al Aeropuerto",
+          "effect": "Avanzas directo a la casilla 16 (cobras Salida si cruzas). Tras 1.ª vuelta, ganas +$1.500 de Dinero Local."
+        },
+        {
+          "id": "E05",
+          "type": "Buena",
+          "name": "Campaña de imagen corporativa",
+          "effect": "Ganas +2 Poder."
+        },
+        {
+          "id": "E06",
+          "type": "Buena",
+          "name": "Fusión monopólica",
+          "effect": "Cobras $1.000 del banco por cada propiedad que poseas (mínimo $2.000)."
+        },
+        {
+          "id": "E07",
+          "type": "Mala",
+          "name": "Alza de impuestos y costos laborales",
+          "effect": "Pagas $1.000 al banco por cada propiedad que poseas (mínimo $1.500)."
+        },
+        {
+          "id": "E08",
+          "type": "Mala",
+          "name": "Huelga en tu planta principal",
+          "effect": "Pagas $1.500 y eliges 1 propiedad tuya: queda bloqueada y no cobra arriendo por 1 ronda."
+        },
+        {
+          "id": "E09",
+          "type": "Mala",
+          "name": "Escándalo de colusión",
+          "effect": "Pagas $3.000 de multa al banco y pierdes -1 Poder."
+        },
+        {
+          "id": "E10",
+          "type": "Mala",
+          "name": "Fiscalización sorpresa",
+          "effect": "Pagas $2.000 al Gobernante actual; si tú gobiernas, los pagas al banco."
+        },
+        {
+          "id": "E11",
+          "type": "Mala",
+          "name": "Fuga de ejecutivos",
+          "effect": "Pierdes -2 Poder."
+        },
+        {
+          "id": "E12",
+          "type": "Mala",
+          "name": "Caída de la bolsa local",
+          "effect": "Pierdes $2.500 de Dinero Local y el Colapso sube +1."
+        }
+      ]
+    },
+    {
+      "faction_id": "mercado-negro",
+      "faction_name": "Mercado Negro",
+      "cards": [
+        {
+          "id": "M01",
+          "type": "Buena",
+          "name": "Escasez nacional",
+          "effect": "Vendes al triple: ganas +$4.000 de Dinero Local."
+        },
+        {
+          "id": "M02",
+          "type": "Buena",
+          "name": "Contenedor sin revisar",
+          "effect": "Ganas +$3.000 de Dinero Local y +1 Poder."
+        },
+        {
+          "id": "M03",
+          "type": "Buena",
+          "name": "Lavado exprés en casino clandestino",
+          "effect": "Guardas 1 pase: tu próximo Contrabando no cuesta Poder."
+        },
+        {
+          "id": "M04",
+          "type": "Buena",
+          "name": "Red de chantajes",
+          "effect": "Eliges 1 rival: te paga $2.000 o pierde -2 Poder; además tú ganas +1 Poder."
+        },
+        {
+          "id": "M05",
+          "type": "Buena",
+          "name": "Ruta subterránea libre",
+          "effect": "Avanzas directo a Salida (cobrando bonos) o a cualquier casilla de propiedad libre que elijas."
+        },
+        {
+          "id": "M06",
+          "type": "Buena",
+          "name": "Pánico en las calles",
+          "effect": "El Colapso sube +1 y cobras +$2.500 de inmediato."
+        },
+        {
+          "id": "M07",
+          "type": "Mala",
+          "name": "Soplón en la banda",
+          "effect": "Pierdes $2.500 y vas directo a Arresto / Exilio sin cobrar Salida."
+        },
+        {
+          "id": "M08",
+          "type": "Mala",
+          "name": "Cargamento interceptado",
+          "effect": "Pierdes $3.000 de Dinero Local y -1 Poder."
+        },
+        {
+          "id": "M09",
+          "type": "Mala",
+          "name": "Guerra de bandas rivales",
+          "effect": "Pierdes -2 Poder y pagas $1.500 al banco."
+        },
+        {
+          "id": "M10",
+          "type": "Mala",
+          "name": "Estafa en el lavado",
+          "effect": "Pagas $2.500 al banco y pierdes -1 Poder."
+        },
+        {
+          "id": "M11",
+          "type": "Mala",
+          "name": "Billetes falsificados",
+          "effect": "Tu próximo cobro de Salida se reduce a la mitad."
+        },
+        {
+          "id": "M12",
+          "type": "Mala",
+          "name": "Control estricto en frontera",
+          "effect": "Pierdes -1 Poder y no puedes usar Contrabando durante 1 ronda completa."
+        }
+      ]
+    },
+    {
+      "faction_id": "opositores",
+      "faction_name": "Los Opositores",
+      "cards": [
+        {
+          "id": "O01",
+          "type": "Buena",
+          "name": "Filtración de escándalo del Gobernante",
+          "effect": "El Gobernante actual pierde -2 Poder y tú ganas +2 Poder; si tú gobiernas, solo ganas +1 Poder."
+        },
+        {
+          "id": "O02",
+          "type": "Buena",
+          "name": "Colecta masiva y apoyo externo",
+          "effect": "Ganas +$3.500 de Dinero Local y +1 Poder."
+        },
+        {
+          "id": "O03",
+          "type": "Buena",
+          "name": "Marcha histórica pacífica",
+          "effect": "Ganas +2 Poder y el Colapso baja -1."
+        },
+        {
+          "id": "O04",
+          "type": "Buena",
+          "name": "Asamblea popular",
+          "effect": "Cada rival con más Dinero Local que tú te paga $1.000."
+        },
+        {
+          "id": "O05",
+          "type": "Buena",
+          "name": "Sindicato aliado",
+          "effect": "Ganas +$2.000 y guardas 1 pase para hacer tu próxima Huelga / Protesta gratis ($0)."
+        },
+        {
+          "id": "O06",
+          "type": "Buena",
+          "name": "Entrevista en prensa internacional",
+          "effect": "Ganas +1 Poder y puedes avanzar directo a Salida cobrando tus bonos."
+        },
+        {
+          "id": "O07",
+          "type": "Mala",
+          "name": "División interna en el movimiento",
+          "effect": "Pierdes -2 Poder y $1.000 de Dinero Local."
+        },
+        {
+          "id": "O08",
+          "type": "Mala",
+          "name": "Infiltrado del régimen",
+          "effect": "Pierdes -2 Poder y el Gobernante actual gana +1 Poder."
+        },
+        {
+          "id": "O09",
+          "type": "Mala",
+          "name": "Desalojo de la sede",
+          "effect": "Pagas $2.500 al banco; si no te alcanza, entregas 1 propiedad común al banco."
+        },
+        {
+          "id": "O10",
+          "type": "Mala",
+          "name": "Detención preventiva",
+          "effect": "Vas directo a Arresto / Exilio sin cobrar Salida."
+        },
+        {
+          "id": "O11",
+          "type": "Mala",
+          "name": "Cansancio ciudadano",
+          "effect": "Pierdes -1 Poder y el Colapso sube +1."
+        },
+        {
+          "id": "O12",
+          "type": "Mala",
+          "name": "Escándalo de rendición de cuentas",
+          "effect": "Pierdes $2.000 de Dinero Local y -1 Poder."
+        }
+      ]
+    }
+  ],
+  "manual": {
+    "resources": [
+      {
+        "name": "Dinero Local",
+        "scale": "Sin límite",
+        "description": "Sirve para comprar, pagar arriendos, financiar sabotajes y sobornar. Si el país colapsa, pasa a valer $0."
+      },
+      {
+        "name": "Cuenta en el Extranjero",
+        "scale": "Desde $0",
+        "description": "Es la caja de escape; el dinero guardado queda blindado y decide el ganador si colapsa el país."
+      },
+      {
+        "name": "Poder",
+        "scale": "0 a 10",
+        "description": "Influencia política para expropiar, sabotear o dar un Golpe de Estado. A 0, el Gobernante pierde el Trono."
+      },
+      {
+        "name": "Contador de Trono",
+        "scale": "0 a 5",
+        "description": "Cuenta turnos completos seguidos del Gobernante. Al llegar a 5, gana por Dominio."
+      },
+      {
+        "name": "Medidor de Colapso",
+        "scale": "0 a 12",
+        "description": "Sube con abusos, expropiaciones y estallidos; al llegar a 12, la partida termina de inmediato."
+      }
+    ],
+    "golden_rule": "El Gobernante busca sostener el Trono hasta 5 turnos o reunir 3 Activos Estratégicos; los rivales pueden derrocarlo o guardar fondos y empujar el Colapso a 12.",
+    "preparation": [
+      "Pon el tablero al centro; Colapso y Contador de Trono parten en 0.",
+      "Cada jugador elige un bando. La sala online exige que El Dictador esté en juego.",
+      "El Dictador empieza Gobernante, en el Trono y en su lado corrupto; los demás comienzan en su lado normal.",
+      "Todos parten en Plaza del Poder con el dinero y Poder de su bando y $0 en la Cuenta en el Extranjero.",
+      "El manual contempla 3 a 5 jugadores; el modo de prueba online permite 2. Cada bando tiene un mazo de 12 cartas."
+    ],
+    "pact": "Al inicio, el Suboficial pacta con El Dictador. En su turno puede romper el pacto gratis y ofrecérselo a otra persona. El aliado paga $1.500 cada vez que el Suboficial pasa por Salida; a cambio, el Suboficial puede anular 1 sabotaje contra ese aliado por ronda. Si el Suboficial asume el Trono, el pacto termina.",
+    "expropriation": "Solo el Gobernante puede expropiar, una vez por turno: gasta 3 Poder y sube Colapso +1 para quitar a otro jugador una propiedad común o un Activo Estratégico. Se destruye cualquier mejora de esa propiedad.",
+    "throne_transitions": [
+      {
+        "title": "Caída por debilidad",
+        "text": "Si el Gobernante llega a 0 Poder, lo reemplaza quien tenga más Poder; los empates se resuelven por Dinero Local."
+      },
+      {
+        "title": "Golpe de Estado",
+        "text": "En su turno, alguien con 10 Poder puede gastar 4 Poder para derrocar al Gobernante. Si este posee la Bomba Nuclear, el golpe cuesta $4.000 extra."
+      },
+      {
+        "title": "Transición",
+        "text": "El Gobernante derrocado baja a 2 Poder si tenía más, vuelve al lado normal y el Trono se reinicia. El nuevo Gobernante pasa al lado corrupto y recibe una ronda de inmunidad ante golpes."
+      }
+    ],
+    "regimes": [
+      {
+        "faction": "El Dictador",
+        "name": "Dictadura Clásica",
+        "rule": "Inflación: comprar propiedades y mejoras cuesta $1.000 más para los rivales.",
+        "decree": "Impuesto de Guerra: cobra $1.500 de Dinero Local a cada rival."
+      },
+      {
+        "faction": "El Suboficial",
+        "name": "Gobierno Paramilitar",
+        "rule": "Las fianzas de Arresto / Exilio suben a $3.000 y las cobra el Gobernante.",
+        "decree": "Toque de Queda: elige 2 rivales; no cobran arriendos hasta su próximo turno y pagan $1.000."
+      },
+      {
+        "faction": "La Empresa",
+        "name": "Anarcocapitalismo",
+        "rule": "Desaparecen los Impuestos Fiscales; pasan a ser peajes de $1.500 que cobra La Empresa, también en Aeropuerto.",
+        "decree": "Privatización Forzosa: obliga a un rival a venderle una propiedad común a mitad de precio."
+      },
+      {
+        "faction": "Mercado Negro",
+        "name": "Estado Clandestino",
+        "rule": "Las redadas en su contra no funcionan y las mejoras rivales no suman arriendo extra.",
+        "decree": "Cobro de Protección: cobra $1.000 a cada jugador con al menos una propiedad."
+      },
+      {
+        "faction": "Los Opositores",
+        "name": "Gobierno Revolucionario",
+        "rule": "Escasez: Salida paga $2.000 a todos salvo al Gobernante.",
+        "decree": "Auditoría Punitiva: multa $2.500 al rival con más Dinero Local y le resta 1 Poder."
+      }
+    ],
+    "decree_note": "Cada régimen desbloquea su decreto opcional de turno. Aplicarlo sube el Colapso +1.",
+    "turn_steps": [
+      {
+        "title": "Decisión del Gobernante",
+        "text": "Al completar una ronda sin ser derrocado, suma 1 al Contador de Trono. Puede aplicar su decreto (+1 Colapso), pagar $2.000 para bajar Colapso -1 o no hacer nada y perder 1 Poder."
+      },
+      {
+        "title": "Tirar y avanzar",
+        "text": "Avanza en sentido horario. Con dobles vuelve a tirar al terminar; con 3 dobles seguidos va a Arresto / Exilio."
+      },
+      {
+        "title": "Resolver la casilla",
+        "text": "Compra si está libre, paga arriendo, roba del mazo de su bando en Fortuna o aplica el efecto de casilla."
+      },
+      {
+        "title": "Una acción especial",
+        "text": "Antes de pasar el dado puede sabotear, fugar dinero si cumple la condición, expropiar como Gobernante o intentar un Golpe de Estado."
+      }
+    ],
+    "special_rules": [
+      "Las propiedades libres no se subastan. Solo se pueden mejorar al completar un sector; máximo 1 mejora por casilla.",
+      "El Gobernante preso conserva el Trono, pero no suma contador, no decreta ni expropia y pierde 1 Poder por turno ausente.",
+      "Si no puedes pagar, entregas propiedades al banco a mitad de precio o al dueño si era arriendo. A $0 y sin propiedades, pierdes 2 Poder o retiras $2.000 del Extranjero si tienes; no recibes dinero gratis.",
+      "Dinero Local y propiedades se pueden negociar. Poder y Cuenta en el Extranjero no se transfieren. Nadie puede fugar durante su primera vuelta."
+    ],
+    "cards_rule": "Cada bando tiene 12 cartas (6 buenas y 6 malas). Al agotarse, se baraja su descarte. Regla online: ninguna carta modifica ni transfiere dinero desde o hacia la Cuenta en el Extranjero.",
+    "card_adjustment": "D03, D08, S02, E04, M03 y M12 afectan fugas o saldos del Extranjero en el PDF. En la versión online se adaptan a Dinero Local, Salida o acciones de bando; ninguna carta modifica la Cuenta en el Extranjero.",
+    "victory": [
+      {
+        "title": "Dominio del Trono",
+        "text": "Gana al alcanzar 5 turnos propios seguidos gobernando o controlar simultáneamente 3 Activos Estratégicos siendo Gobernante."
+      },
+      {
+        "title": "Escape por Colapso",
+        "text": "Al llegar Colapso a 12, la partida acaba de inmediato. Dinero Local y propiedades pasan a valer $0; gana quien tenga más en Cuenta en el Extranjero, con desempate por Poder."
+      }
+    ]
+  }
 }
 
