@@ -155,7 +155,7 @@ def on_join_room(payload: dict[str, Any] | None = None):
 def on_set_profile(payload: dict[str, Any] | None = None):
     payload = payload or {}
     try:
-        room, player = rooms.find_player(str(payload.get("code", "")), request_sid(), str(payload.get("player_token", "")))
+        room, player = rooms.find_player(str(payload.get("code", "")), request.sid, str(payload.get("player_token", "")))
         if room["status"] != ROOM_LOBBY:
             raise RoomError("La sala ya está bloqueada porque la partida comenzó.")
         name = re.sub(r"\s+", " ", str(payload.get("name", "")).strip())[:24]
@@ -176,7 +176,7 @@ def on_set_profile(payload: dict[str, Any] | None = None):
 def on_kick_player(payload: dict[str, Any] | None = None):
     payload = payload or {}
     try:
-        room, player = rooms.find_player(str(payload.get("code", "")), request_sid(), str(payload.get("player_token", "")))
+        room, player = rooms.find_player(str(payload.get("code", "")), request.sid, str(payload.get("player_token", "")))
         if room["status"] != ROOM_LOBBY or not player["host"]:
             raise RoomError("Solo el anfitrión puede expulsar jugadores de la sala de espera.")
         removed = rooms.remove_player(room, str(payload.get("target_id", "")))
@@ -196,7 +196,7 @@ def on_start_game(payload: dict[str, Any] | None = None):
     code = str(payload.get("code", "")).strip().upper()
     room = None
     try:
-        room, player = rooms.find_player(code, request_sid(), str(payload.get("player_token", "")))
+        room, player = rooms.find_player(code, request.sid, str(payload.get("player_token", "")))
         if room["status"] != ROOM_LOBBY or not player["host"]:
             raise RoomError("Solo el anfitrión puede iniciar la partida.")
         test_mode = payload.get("test_mode") is True
