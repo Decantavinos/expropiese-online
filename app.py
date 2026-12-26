@@ -48,8 +48,10 @@ def _player_by_id(room: dict[str, Any], player_id: str) -> dict[str, Any] | None
 
 def _send_lobby(room: dict[str, Any]) -> None:
     public_players = [
-        {"id": p["id"], "name": p["name"], "faction": p["faction"],
-         "host": p["host"], "connected": p["connected"]}
+        {
+            "id": p["id"], "name": p["name"], "faction": p["faction"],
+            "host": p["host"], "connected": p["connected"],
+        }
         for p in room["players"]
     ]
     for player in room["players"]:
@@ -274,7 +276,7 @@ def on_end_turn(payload: dict[str, Any] | None = None):
 @socketio.on("disconnect")
 def on_disconnect():
     room = rooms.mark_disconnected(request.sid)
-        if room and room["status"] == ROOM_LOBBY:
+    if room and room["status"] == ROOM_LOBBY:
         _send_lobby(room)
     elif room and room["game"]:
         _send_game_state(room)
